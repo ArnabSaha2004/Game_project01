@@ -1,0 +1,126 @@
+.gameover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.gameover-content {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.gameover-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.gameover-score {
+  margin-bottom: 2rem;
+}
+
+.score-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  margin: 0.5rem 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  min-width: 300px;
+}
+
+.score-label {
+  font-size: 1.2rem;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.new-record {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 1rem 0;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.gameover-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.gameover-button {
+  font-size: 1.2rem;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.gameover-button.restart {
+  background: #4caf50;
+  color: white;
+}
+
+.gameover-button.restart:hover {
+  background: #45a049;
+  transform: scale(1.1);
+}
+
+.gameover-button.menu {
+  background: #2196f3;
+  color: white;
+}
+
+.gameover-button.menu:hover {
+  background: #0b7dda;
+  transform: scale(1.1);
+}
+
+.gameover-button:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .gameover-title {
+    font-size: 2.5rem;
+  }
+  
+  .score-item {
+    min-width: 250px;
+    padding: 0.8rem 1.5rem;
+  }
+  
+  .gameover-buttons {
+    flex-direction: column;
+  }
+  
+  .gameover-button {
+    width: 100%;
+  }
+}
+
