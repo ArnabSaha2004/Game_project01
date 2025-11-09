@@ -56,9 +56,7 @@ export class GameEngine {
 
   private shoot() {
     if (this.isPaused || !this.isRunning) return
-    this.bullets.push(
-      new Bullet(this.player.x, this.player.y - 20, -5)
-    )
+    this.bullets.push(new Bullet(this.player.x, this.player.y - 20, -5))
   }
 
   public start() {
@@ -116,7 +114,7 @@ export class GameEngine {
     if (this.enemySpawnTimer >= this.enemySpawnInterval) {
       this.enemySpawnTimer = 0
       const x = Math.random() * (this.width - 40) + 20
-      this.enemies.push(new Enemy(x, -30, this.width))
+      this.enemies.push(new Enemy(x, -30)) // ✅ fixed
     }
 
     // Update bullets
@@ -128,7 +126,7 @@ export class GameEngine {
     // Update enemies
     this.enemies = this.enemies.filter((enemy) => {
       enemy.update()
-      
+
       // Check collision with player
       if (
         enemy.x < this.player.x + 30 &&
@@ -153,14 +151,12 @@ export class GameEngine {
           this.bullets.splice(i, 1)
           this.score += 10
           this.onScoreUpdate(this.score)
-          
+
           // Create explosion particles
           for (let j = 0; j < 8; j++) {
-            this.particles.push(
-              new Particle(enemy.x + 15, enemy.y + 15)
-            )
+            this.particles.push(new Particle(enemy.x + 15, enemy.y + 15))
           }
-          
+
           return false
         }
       }
@@ -279,13 +275,11 @@ class Enemy {
   public x: number
   public y: number
   private speed: number
-  private width: number
 
-  constructor(x: number, y: number, canvasWidth: number) {
+  constructor(x: number, y: number) {
     this.x = x
     this.y = y
     this.speed = 2 + Math.random() * 2
-    this.width = canvasWidth
   }
 
   update() {
@@ -337,4 +331,3 @@ class Particle {
     ctx.fillRect(this.x - 2, this.y - 2, 4, 4)
   }
 }
-
